@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>156 EMOMs — GPP Judo</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #111520;
+    --surface: #1c2133;
+    --surface2: #242b40;
+    --border: #2e3650;
+    --blue: #4f8ef7;
+    --gold: #f0b429;
+    --green: #34d399;
+    --red: #f87171;
+    --orange: #fb923c;
+    --purple: #c084fc;
+    --teal: #2dd4bf;
+    --text: #e8ecf4;
+    --muted: #7a8399;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  header {
+    max-width: 1300px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 0.5rem;
+  }
+
+  h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+
+  h1 span { color: var(--gold); border-bottom: 3px solid var(--gold); padding-bottom: 2px; }
+
+  .subtitle {
+    margin-top: 0.75rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    max-width: 640px;
+    line-height: 1.6;
+  }
+
+  .filter-section {
+    max-width: 1300px;
+    margin: 0 auto 1rem;
+  }
+
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .filter-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    min-width: 60px;
+  }
+
+  .filter-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .filter-btn:hover { border-color: var(--blue); color: var(--blue); }
+  .filter-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  .filter-btn.cat-snatch.active    { background: var(--gold);   border-color: var(--gold);   color: #111; }
+  .filter-btn.cat-clean.active     { background: var(--blue);   border-color: var(--blue);   color: #fff; }
+  .filter-btn.cat-jerk.active      { background: var(--green);  border-color: var(--green);  color: #111; }
+  .filter-btn.cat-mixed.active     { background: var(--purple); border-color: var(--purple); color: #fff; }
+  .filter-btn.cat-heavy.active     { background: var(--red);    border-color: var(--red);    color: #fff; }
+  .filter-btn.cat-gpp.active       { background: var(--orange); border-color: var(--orange); color: #fff; }
+  .filter-btn.cat-barkb.active     { background: var(--teal);   border-color: var(--teal);   color: #111; }
+  .filter-btn.cat-barkbcal.active  { background: var(--teal);   border-color: var(--teal);   color: #111; }
+  .filter-btn.cat-barcal2.active   { background: var(--blue);   border-color: var(--blue);   color: #fff; }
+  .filter-btn.cat-kbcal.active     { background: var(--orange); border-color: var(--orange); color: #fff; }
+  .filter-btn.cat-home.active      { background: var(--green);  border-color: var(--green);  color: #111; }
+
+  .filter-btn.fmt-e90s.active  { background: var(--gold);   border-color: var(--gold);  color: #111; }
+  .filter-btn.fmt-e2m.active   { background: var(--blue);   border-color: var(--blue);  color: #fff; }
+  .filter-btn.fmt-e3m.active   { background: var(--green);  border-color: var(--green); color: #111; }
+  .filter-btn.fmt-e4m.active   { background: var(--orange); border-color: var(--orange);color: #fff; }
+
+  .count {
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .grid {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 0.85rem;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.1rem;
+    transition: border-color 0.15s, transform 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  /* Category accent colors */
+  .cat-snatch::before   { background: var(--gold); }
+  .cat-clean::before    { background: var(--blue); }
+  .cat-jerk::before     { background: var(--green); }
+  .cat-mixed::before    { background: linear-gradient(90deg, var(--gold) 50%, var(--blue) 50%); }
+  .cat-heavy::before    { background: var(--red); }
+  .cat-gpp::before      { background: var(--orange); }
+  .cat-barkb::before    { background: linear-gradient(90deg, var(--gold) 50%, var(--teal) 50%); }
+  .cat-barkbcal::before { background: linear-gradient(90deg, var(--gold) 33%, var(--teal) 33%, var(--teal) 66%, var(--orange) 66%); }
+  .cat-barcal2::before  { background: linear-gradient(90deg, var(--gold) 50%, var(--orange) 50%); }
+  .cat-kbcal::before    { background: linear-gradient(90deg, var(--teal) 50%, var(--orange) 50%); }
+
+  .card:hover { border-color: #3e4a6a; transform: translateY(-2px); }
+  .card.hidden { display: none; }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.8rem;
+  }
+
+  .card-meta { display: flex; flex-direction: column; gap: 0.15rem; }
+
+  .card-top-row { display: flex; align-items: center; gap: 0.5rem; }
+
+  .card-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+  }
+
+  .home-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green);
+    border: 1px solid rgba(52,211,153,0.4);
+    border-radius: 3px;
+    padding: 0.05rem 0.35rem;
+  }
+
+  .card-timing {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+  }
+
+  .t-e90s { color: var(--gold); }
+  .t-e2m  { color: var(--blue); }
+  .t-e3m  { color: var(--green); }
+  .t-e4m  { color: var(--orange); }
+  .t-duration { color: var(--muted); font-weight: 600; font-size: 0.78rem; }
+
+  .pct-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 900;
+    color: var(--text);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.15rem 0.5rem;
+    white-space: nowrap;
+    align-self: flex-start;
+  }
+
+  .cat-heavy .pct-badge { color: var(--red); border-color: rgba(248,113,113,0.3); }
+
+  .block-list { display: flex; flex-direction: column; gap: 0.35rem; }
+
+  .block {
+    background: var(--surface2);
+    border-radius: 4px;
+    padding: 0.45rem 0.65rem;
+  }
+
+  .block.rest-block {
+    opacity: 0.4;
+    border: 1px dashed var(--border);
+    background: transparent;
+  }
+
+  .block-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+
+  .l-odd   { color: var(--gold); }
+  .l-even  { color: var(--blue); }
+  .l-min1  { color: var(--gold); }
+  .l-min2  { color: var(--blue); }
+  .l-min3  { color: var(--green); }
+  .l-min4  { color: var(--muted); }
+
+  .mv-line { display: flex; align-items: baseline; gap: 0.4rem; }
+
+  .mv-reps {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--muted);
+    min-width: 22px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .mv-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+  }
+
+  .c-gold   { color: var(--gold); }
+  .c-blue   { color: var(--blue); }
+  .c-green  { color: var(--green); }
+  .c-red    { color: var(--red); }
+  .c-orange { color: var(--orange); }
+  .c-teal   { color: var(--teal); }
+  .c-muted  { color: var(--muted); }
+  .c-rest   { color: var(--muted); font-style: italic; }
+
+  @media (max-width: 600px) {
+    body { padding: 1rem 0.75rem 3rem; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">GPP · Judo</p>
+  <h1>156 <span>EMOMs</span></h1>
+  <p class="subtitle">Full conditioning library across barbell, kettlebell, and calisthenics. Home-friendly cards marked in green. Filter by category or format.</p>
+</header>
+
+<div class="filter-section">
+  <div class="filter-row">
+    <span class="filter-label">Category</span>
+    <button class="filter-btn active" data-cat="all">All</button>
+    <button class="filter-btn cat-snatch" data-cat="cat-snatch">Snatch</button>
+    <button class="filter-btn cat-clean" data-cat="cat-clean">Clean</button>
+    <button class="filter-btn cat-jerk" data-cat="cat-jerk">Jerk</button>
+    <button class="filter-btn cat-mixed" data-cat="cat-mixed">Mixed</button>
+    <button class="filter-btn cat-heavy" data-cat="cat-heavy">Heavy</button>
+    <button class="filter-btn cat-gpp" data-cat="cat-gpp">GPP</button>
+    <button class="filter-btn cat-barkb" data-cat="cat-barkb">Bar+KB</button>
+    <button class="filter-btn cat-barkbcal" data-cat="cat-barkbcal">Bar+KB+Cal</button>
+    <button class="filter-btn cat-barcal2" data-cat="cat-barcal2">Bar+Cal²</button>
+    <button class="filter-btn cat-kbcal" data-cat="cat-kbcal">KB+Cal</button>
+    <button class="filter-btn cat-home" data-cat="home">Home</button>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="filter-row">
+    <span class="filter-label">Format</span>
+    <button class="filter-btn fmt-e90s" data-fmt="e90s">E90S</button>
+    <button class="filter-btn fmt-e2m" data-fmt="e2m">E2M</button>
+    <button class="filter-btn fmt-e3m" data-fmt="e3m">E3M</button>
+    <button class="filter-btn fmt-e4m" data-fmt="e4m">E4M</button>
+  </div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<script>
+const C = { gold:'c-gold', blue:'c-blue', green:'c-green', red:'c-red', orange:'c-orange', teal:'c-teal', muted:'c-muted', rest:'c-rest' };
+function mv(r,n,c){return{r,n,c};}
+
+const emoms = [
+
+  // ════════════════════════════════════════════════════════
+  // DECK 1 — BARBELL ONLY (54 cards)
+  // ════════════════════════════════════════════════════════
+
+  // ── SNATCH (10) ─────────────────────────────────────────
+  {id:'001',cat:'cat-snatch',fmt:'e90s',interval:'E90S',duration:'9 min',pct:'65%',title:'High Pull to Hang Catch',home:false,
+   type:'oddEven',odd:[mv(3,'Snatch High Pull',C.gold),mv(2,'Hang Power Snatch',C.gold)],even:[mv(2,'Hang Power Snatch',C.gold)]},
+
+  {id:'001',cat:'cat-snatch',fmt:'e90s',interval:'E90S',duration:'9 min',pct:'65%',title:'High Pull to Hang Catch',home:false,
+   type:'standard',blocks:[{mvs:[mv(3,'Snatch High Pull',C.gold),mv(2,'Hang Power Snatch',C.gold)]}]},
+
+  {id:'002',cat:'cat-snatch',fmt:'e90s',interval:'E90S',duration:'9 min',pct:'65%',title:'Catch and Squat',home:false,
+   type:'standard',blocks:[{mvs:[mv(2,'Power Snatch',C.gold),mv(3,'OHS',C.gold)]}]},
+
+  {id:'003',cat:'cat-snatch',fmt:'e90s',interval:'E90S',duration:'9 min',pct:'55%',title:'Muscle to Power',home:false,
+   type:'standard',blocks:[{mvs:[mv(2,'Muscle Snatch',C.muted),mv(2,'Power Snatch',C.gold)]}]},
+
+  {id:'004',cat:'cat-snatch',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'65%',title:'Pull Catch Squat',home:false,
+   type:'standard',blocks:[{mvs:[mv(2,'Snatch Pull',C.gold),mv(2,'Power Snatch',C.gold),mv(3,'OHS',C.gold)]}]},
+
+  {id:'005',cat:'cat-snatch',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'65%',title:'High Pull Hang Catch Squat',home:false,
+   type:'standard',blocks:[{mvs:[mv(2,'Snatch High Pull',C.gold),mv(2,'Hang Power Snatch',C.gold),mv(2,'OHS',C.gold)]}]},
+
+  {id:'006',cat:'cat-snatch',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'65%',title:'Deadlift High Pull Hang',home:false,
+   type:'standard',blocks:[{mvs:[mv(2,'Snatch Deadlift',C.gold),mv(2,'Snatch High Pull',C.gold),mv(2,'Hang Power Snatch',C.gold)]}]},
+
+  {id:'007',cat:'cat-snatch',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'60%',title:'High Pull Muscle Power',home:false,
+   type:'standard',blocks:[{mvs:[mv(2,'Snatch High Pull',C.gold),mv(1,'Muscle Snatch',C.muted),mv(1,'Power Snatch',C.gold)]}]},
+
+  {id:'008',cat:'cat-snatch',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'55%',title:'Muscle to Overhead',home:false,
+   type:'standard',blocks:[{mvs:[mv(2,'Muscle Snatch',C.muted),mv(2,'Power Snatch',C.gold),mv(2,'OHS',C.gold)]}]},
+
+  {id:'009',cat:'cat-snatch',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'60%',title:'Receiving Drill',home:false,
+   type:'standard',blocks:[{mvs:[mv(2,'Drop Snatch',C.muted),mv(2,'Snatch Balance',C.gold),mv(3,'OHS',C.gold)]}]},
+
+  {id:'010',cat:'cat-snatch',fmt:'e2m',interval:'E2M',duration:'12 min',pct:'75%',title:'Heavy Pull to Catch',home:false,
+   type:'standard',blocks:[{mvs:[mv(3,'Snatch Pull',C.gold),mv(1,'Power Snatch',C.gold),mv(2,'OHS',C.gold)]}]},
+
+  // ── CLEAN (10) ──────────────────────────────────────────
+  {id:'011',cat:'cat-clean',fmt:'e90s',interval:'E90S',duration:'9 min',pct:'65%',title:'High Pull to Hang Catch',home:false,
+   type:'standard',blocks:[{mvs:[mv(3,'Clean High Pull',C.blue),mv(2,'Hang Power Clean',C.blue)]}]},
+
+  {id:'012',cat:'cat-clean',fmt:'e90s',interval:'E90S',duration:'9 min',pct:'70%',title:'Catch and Squat',home:false,
+   type:'standard',blocks:[{mvs:[mv(2,'Power Clean',C.blue),mv(2,'Front Squat',C.blue)]}]},
+
+  {id:'013',cat:'cat-clean',fmt:'e90s',interval:'E90S',duration:'9 min',pct:'55%',title:'Muscle Clean to Press',home:false,
+   type:'standard',blocks:[{mvs:[mv(3,'Muscle Clean',C.muted),mv(3,'Push Press',C.green)]}]},
+
+  {id:'014',cat:'cat-clean',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'75%',title:'Pull Catch Squat',home:false,
+   type:'standard',blocks:[{mvs:[mv(2,'Clean Pull',C.blue),mv(2,'Power Clean',C.blue),mv(2,'Front Squat',C.blue)]}]},
+
+  {id:'015',cat:'cat-clean',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'70%',title:'High Pull Catch Squat',home:false,
+   type:'standard',blocks:[{mvs:[mv(2,'Clean High Pull',C.blue),mv(2,'Power Clean',C.blue),mv(2,'Front Squat',C.blue)]}]},
+
+  {id:'016',cat:'cat-clean',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'75%',title:'Deadlift High Pull Catch',home:false,
+   type:'standard',blocks:[{mvs:[mv(2,'Clean Deadlift',C.blue),mv(2,'Clean High Pull',C.blue),mv(1,'Power Clean',C.blue)]}]},
+
+  {id:'017',cat:'cat-clean',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'75%',title:'Hang Position Ladder',home:false,
+   type:'standard',blocks:[{mvs:[mv(1,'Hang Power Clean Below Knee',C.blue),mv(1,'Hang Power Clean',C.blue),mv(2,'Front Squat',C.blue)]}]},
+
+  {id:'018',cat:'cat-clean',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'70%',title:'High Pull Hang Pause Squat',home:false,
+   type:'standard',blocks:[{mvs:[mv(2,'Clean High Pull',C.blue),mv(2,'Hang Power Clean',C.blue),mv(2,'Front Squat Pause',C.blue)]}]},
+
+  {id:'019',cat:'cat-clean',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'55%',title:'Muscle Clean Complex',home:false,
+   type:'standard',blocks:[{mvs:[mv(3,'Muscle Clean',C.muted),mv(3,'Push Press',C.green),mv(3,'Front Squat',C.blue)]}]},
+
+  {id:'020',cat:'cat-clean',fmt:'e2m',interval:'E2M',duration:'12 min',pct:'80%',title:'Deadlift Chain',home:false,
+   type:'standard',blocks:[{mvs:[mv(1,'Clean Deadlift',C.blue),mv(2,'Clean Pull',C.blue),mv(1,'Power Clean',C.blue)]}]},
+
+  // ── JERK (4) ────────────────────────────────────────────
+  {id:'021',cat:'cat-jerk',fmt:'e90s',interval:'E90S',duration:'9 min',pct:'70%',title:'Press to Jerk',home:false,
+   type:'standard',blocks:[{mvs:[mv(3,'Push Press',C.green),mv(2,'Push Jerk',C.green)]}]},
+
+  {id:'022',cat:'cat-jerk',fmt:'e90s',interval:'E90S',duration:'9 min',pct:'75%',title:'Jerk Express',home:false,
+   type:'standard',blocks:[{mvs:[mv(2,'Push Jerk',C.green),mv(1,'Power Jerk',C.green)]}]},
+
+  {id:'023',cat:'cat-jerk',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'70%',title:'Pause to Express',home:false,
+   type:'standard',blocks:[{mvs:[mv(2,'Pause Jerk',C.muted),mv(2,'Push Jerk',C.green),mv(1,'Power Jerk',C.green)]}]},
+
+  {id:'024',cat:'cat-jerk',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'70%',title:'Dip Drive Ladder',home:false,
+   type:'standard',blocks:[{mvs:[mv(3,'Jerk Dip Squat',C.muted),mv(2,'Push Press',C.green),mv(2,'Push Jerk',C.green)]}]},
+
+  // ── CLEAN & JERK MIXED (10) ─────────────────────────────
+  {id:'025',cat:'cat-mixed',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'70%',title:'Pull Clean Jerk',home:false,
+   type:'standard',blocks:[{mvs:[mv(2,'Clean Pull',C.blue),mv(2,'Power Clean',C.blue),mv(2,'Push Jerk',C.green)]}]},
+
+  {id:'026',cat:'cat-mixed',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'75%',title:'High Pull Clean Jerk',home:false,
+   type:'standard',blocks:[{mvs:[mv(2,'Clean High Pull',C.blue),mv(2,'Power Clean',C.blue),mv(1,'Power Jerk',C.green)]}]},
+
+  {id:'027',cat:'cat-mixed',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'75%',title:'Clean Squat Jerk',home:false,
+   type:'standard',blocks:[{mvs:[mv(2,'Power Clean',C.blue),mv(2,'Front Squat',C.blue),mv(1,'Push Jerk',C.green)]}]},
+
+  {id:'028',cat:'cat-mixed',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'70%',title:'Hang Clean Front Squat Jerk',home:false,
+   type:'standard',blocks:[{mvs:[mv(2,'Hang Power Clean',C.blue),mv(2,'Front Squat',C.blue),mv(2,'Push Jerk',C.green)]}]},
+
+  {id:'029',cat:'cat-mixed',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'55%',title:'Muscle Clean to Jerk',home:false,
+   type:'standard',blocks:[{mvs:[mv(3,'Muscle Clean',C.muted),mv(2,'Push Press',C.green),mv(1,'Power Jerk',C.green)]}]},
+
+  {id:'030',cat:'cat-mixed',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'75%',title:'Pull Clean Power Jerk',home:false,
+   type:'standard',blocks:[{mvs:[mv(2,'Clean Pull',C.blue),mv(2,'Power Clean',C.blue),mv(1,'Power Jerk',C.green)]}]},
+
+  {id:'031',cat:'cat-mixed',fmt:'e2m',interval:'E2M',duration:'12 min',pct:'80%',title:'Hang to Full to Jerk',home:false,
+   type:'standard',blocks:[{mvs:[mv(1,'Hang Power Clean',C.blue),mv(1,'Power Clean',C.blue),mv(1,'Power Jerk',C.green)]}]},
+
+  {id:'032',cat:'cat-mixed',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'75%',title:'Snatch Grip into C&J',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(1,'Snatch Grip Deadlift',C.gold),mv(1,'Clean Pull',C.blue),mv(1,'Power Clean',C.blue),mv(1,'Push Jerk',C.green)]}
+   ]},
+
+  {id:'033',cat:'cat-mixed',fmt:'e90s',interval:'E90S',duration:'9 min',pct:'65%',title:'Power Snatch / Power Clean',home:false,
+   type:'oddEven',odd:[mv(2,'Power Snatch',C.gold)],even:[mv(2,'Power Clean',C.blue)]},
+
+  {id:'034',cat:'cat-mixed',fmt:'e90s',interval:'E90S',duration:'9 min',pct:'70%',title:'High Pull Double',home:false,
+   type:'oddEven',odd:[mv(3,'Snatch High Pull',C.gold)],even:[mv(3,'Clean High Pull',C.blue)]},
+
+  // ── MIXED SNATCH+CLEAN ODD/EVEN (5) ─────────────────────
+  {id:'035',cat:'cat-mixed',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'70%',title:'Snatch OHS / Clean Jerk',home:false,
+   type:'oddEven',odd:[mv(2,'Power Snatch',C.gold),mv(1,'OHS',C.gold)],even:[mv(2,'Power Clean',C.blue),mv(1,'Push Jerk',C.green)]},
+
+  {id:'036',cat:'cat-mixed',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'65%',title:'Snatch Pull / Clean Pull',home:false,
+   type:'oddEven',odd:[mv(2,'Snatch Pull',C.gold),mv(1,'Power Snatch',C.gold)],even:[mv(2,'Clean Pull',C.blue),mv(1,'Power Clean',C.blue)]},
+
+  {id:'037',cat:'cat-mixed',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'65%',title:'High Pull Express Double',home:false,
+   type:'oddEven',odd:[mv(2,'Snatch High Pull',C.gold),mv(1,'Power Snatch',C.gold)],even:[mv(2,'Clean High Pull',C.blue),mv(1,'Power Clean',C.blue)]},
+
+  {id:'038',cat:'cat-mixed',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'60%',title:'Hang Snatch OHS / Hang Clean FS',home:false,
+   type:'oddEven',odd:[mv(2,'Hang Power Snatch',C.gold),mv(2,'OHS',C.gold)],even:[mv(2,'Hang Power Clean',C.blue),mv(2,'Front Squat',C.blue)]},
+
+  {id:'039',cat:'cat-mixed',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'55%',title:'Muscle Double',home:false,
+   type:'oddEven',odd:[mv(2,'Muscle Snatch',C.muted),mv(2,'OHS',C.gold)],even:[mv(2,'Muscle Clean',C.muted),mv(2,'Push Press',C.green)]},
+
+  // ── HEAVY (4) ───────────────────────────────────────────
+  {id:'040',cat:'cat-heavy',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'85%',title:'Heavy Snatch Chain',home:false,
+   type:'standard',blocks:[{mvs:[mv(1,'Snatch Deadlift',C.red),mv(1,'Snatch Pull',C.red),mv(1,'Power Snatch',C.red)]}]},
+
+  {id:'041',cat:'cat-heavy',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'85%',title:'Heavy Clean Chain',home:false,
+   type:'standard',blocks:[{mvs:[mv(1,'Clean Deadlift',C.red),mv(1,'Clean Pull',C.red),mv(1,'Power Clean',C.red)]}]},
+
+  {id:'042',cat:'cat-heavy',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'85%',title:'Heavy Clean & Jerk',home:false,
+   type:'standard',blocks:[{mvs:[mv(1,'Clean Pull',C.red),mv(1,'Power Clean',C.red),mv(1,'Power Jerk',C.red)]}]},
+
+  {id:'043',cat:'cat-heavy',fmt:'e3m',interval:'E3M',duration:'15 min',pct:'80%',title:'Heavy Full Chain',home:false,
+   type:'standard',blocks:[{mvs:[mv(1,'Snatch Pull',C.red),mv(1,'Power Snatch',C.red),mv(1,'Clean Pull',C.red),mv(1,'Power Clean',C.red),mv(1,'Push Jerk',C.red)]}]},
+
+  // ── GPP (11) ────────────────────────────────────────────
+  {id:'044',cat:'cat-gpp',fmt:'e2m',interval:'E2M',duration:'10 min',pct:null,title:'Pull and Push',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(12,'Hanging Knee Raises',C.orange)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(10,'Diamond Push-ups',C.orange)]}
+   ]},
+
+  {id:'045',cat:'cat-gpp',fmt:'e3m',interval:'E3M',duration:'12 min',pct:null,title:'Press Core Pull',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(8,'Pike Push-ups',C.orange)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(10,'V-sits',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(12,'Hanging Knee Raises',C.orange)]}
+   ]},
+
+  {id:'046',cat:'cat-gpp',fmt:'e3m',interval:'E3M',duration:'12 min',pct:null,title:'Push Hold Raise',home:true,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(15,'Standard Push-ups',C.orange)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(10,'Judo Bridge',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(12,'Leg Raises',C.orange)]}
+   ]},
+
+  {id:'047',cat:'cat-gpp',fmt:'e3m',interval:'E3M',duration:'12 min',pct:null,title:'Diamond Rotate Hang',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(10,'Diamond Push-ups',C.orange)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv('8 ea','Landmine Rotation',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(12,'Hanging Knee Raises',C.orange)]}
+   ]},
+
+  {id:'048',cat:'cat-gpp',fmt:'e3m',interval:'E3M',duration:'12 min',pct:null,title:'Pike Raise Plank',home:true,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(10,'Pike Push-ups',C.orange)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(12,'Leg Raises',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv('45s','Plank Hold',C.orange)]}
+   ]},
+
+  {id:'049',cat:'cat-gpp',fmt:'e3m',interval:'E3M',duration:'12 min',pct:null,title:'Sprawl Bridge Push',home:true,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(8,'Sprawl',C.orange)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(10,'Judo Bridge',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(15,'Standard Push-ups',C.orange)]}
+   ]},
+
+  {id:'050',cat:'cat-gpp',fmt:'e3m',interval:'E3M',duration:'12 min',pct:null,title:'Sprawl Diamond V-sit',home:true,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(8,'Sprawl',C.orange)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(10,'Diamond Push-ups',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(10,'V-sits',C.orange)]}
+   ]},
+
+  {id:'051',cat:'cat-gpp',fmt:'e3m',interval:'E3M',duration:'12 min',pct:null,title:'Bridge Hang Pike',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(10,'Judo Bridge',C.orange)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv('30s','Dead Hang',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(8,'Pike Push-ups',C.orange)]}
+   ]},
+
+  {id:'052',cat:'cat-gpp',fmt:'e4m',interval:'E4M',duration:'12 min',pct:null,title:'Sprawl Pike Bridge Rest',home:true,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(8,'Sprawl',C.orange)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(8,'Pike Push-ups',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(10,'Judo Bridge',C.orange)]},
+     {label:'Min 4',lc:'l-min4',mvs:[mv('','Rest',C.rest)],rest:true}
+   ]},
+
+  {id:'053',cat:'cat-gpp',fmt:'e4m',interval:'E4M',duration:'12 min',pct:null,title:'Diamond Raise Hang Rest',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(10,'Diamond Push-ups',C.orange)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(12,'Hanging Knee Raises',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv('30s','Dead Hang',C.orange)]},
+     {label:'Min 4',lc:'l-min4',mvs:[mv('','Rest',C.rest)],rest:true}
+   ]},
+
+  {id:'054',cat:'cat-gpp',fmt:'e4m',interval:'E4M',duration:'12 min',pct:null,title:'Sprawl V-sit Plank Rest',home:true,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(8,'Sprawl',C.orange)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(10,'V-sits',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv('45s','Plank Hold',C.orange)]},
+     {label:'Min 4',lc:'l-min4',mvs:[mv('','Rest',C.rest)],rest:true}
+   ]},
+
+  // ════════════════════════════════════════════════════════
+  // DECK 2 — OLYMPIC + CALISTHENICS (36 cards)
+  // ════════════════════════════════════════════════════════
+
+  // ── E90S (8) ────────────────────────────────────────────
+  {id:'055',cat:'cat-barcal2',fmt:'e90s',interval:'E90S',duration:'9 min',pct:'65%',title:'Snatch / Pike',home:false,
+   type:'oddEven',odd:[mv(3,'Power Snatch',C.gold)],even:[mv(8,'Pike Push-ups',C.orange)]},
+
+  {id:'056',cat:'cat-barcal2',fmt:'e90s',interval:'E90S',duration:'9 min',pct:'65%',title:'Clean / Diamond',home:false,
+   type:'oddEven',odd:[mv(3,'Power Clean',C.blue)],even:[mv(10,'Diamond Push-ups',C.orange)]},
+
+  {id:'057',cat:'cat-barcal2',fmt:'e90s',interval:'E90S',duration:'9 min',pct:'65%',title:'Hang Snatch / Knee Raises',home:false,
+   type:'oddEven',odd:[mv(3,'Hang Power Snatch',C.gold)],even:[mv(12,'Hanging Knee Raises',C.orange)]},
+
+  {id:'058',cat:'cat-barcal2',fmt:'e90s',interval:'E90S',duration:'9 min',pct:'65%',title:'Hang Clean / Push-ups',home:false,
+   type:'oddEven',odd:[mv(3,'Hang Power Clean',C.blue)],even:[mv(15,'Standard Push-ups',C.orange)]},
+
+  {id:'059',cat:'cat-barcal2',fmt:'e90s',interval:'E90S',duration:'9 min',pct:'70%',title:'Push Jerk / Diamond',home:false,
+   type:'oddEven',odd:[mv(3,'Push Jerk',C.green)],even:[mv(10,'Diamond Push-ups',C.orange)]},
+
+  {id:'060',cat:'cat-barcal2',fmt:'e90s',interval:'E90S',duration:'9 min',pct:'70%',title:'Snatch High Pull / V-sits',home:false,
+   type:'oddEven',odd:[mv(4,'Snatch High Pull',C.gold)],even:[mv(10,'V-sits',C.orange)]},
+
+  {id:'061',cat:'cat-barcal2',fmt:'e90s',interval:'E90S',duration:'9 min',pct:'70%',title:'Clean High Pull / Hollow Hold',home:false,
+   type:'oddEven',odd:[mv(4,'Clean High Pull',C.blue)],even:[mv('30s','Hollow Body Hold',C.orange)]},
+
+  {id:'062',cat:'cat-barcal2',fmt:'e90s',interval:'E90S',duration:'9 min',pct:'65%',title:'Power Clean / Knee Raises',home:false,
+   type:'oddEven',odd:[mv(3,'Power Clean',C.blue)],even:[mv(12,'Hanging Knee Raises',C.orange)]},
+
+  // ── E2M ODD/EVEN (12) ───────────────────────────────────
+  {id:'063',cat:'cat-barcal2',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'65%',title:'Snatch Pull Complex / Push-ups',home:false,
+   type:'oddEven',odd:[mv(2,'Snatch Pull',C.gold),mv(1,'Power Snatch',C.gold)],even:[mv(15,'Standard Push-ups',C.orange)]},
+
+  {id:'064',cat:'cat-barcal2',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'70%',title:'Clean Pull Complex / Diamond',home:false,
+   type:'oddEven',odd:[mv(2,'Clean Pull',C.blue),mv(1,'Power Clean',C.blue)],even:[mv(10,'Diamond Push-ups',C.orange)]},
+
+  {id:'065',cat:'cat-barcal2',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'65%',title:'Snatch High Pull Complex / Knee Raises',home:false,
+   type:'oddEven',odd:[mv(2,'Snatch High Pull',C.gold),mv(2,'Hang Power Snatch',C.gold)],even:[mv(12,'Hanging Knee Raises',C.orange)]},
+
+  {id:'066',cat:'cat-barcal2',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'65%',title:'Clean High Pull Complex / Pike',home:false,
+   type:'oddEven',odd:[mv(2,'Clean High Pull',C.blue),mv(2,'Hang Power Clean',C.blue)],even:[mv(8,'Pike Push-ups',C.orange)]},
+
+  {id:'067',cat:'cat-barcal2',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'70%',title:'Clean & Jerk / V-sits',home:false,
+   type:'oddEven',odd:[mv(2,'Power Clean',C.blue),mv(2,'Push Jerk',C.green)],even:[mv(10,'V-sits',C.orange)]},
+
+  {id:'068',cat:'cat-barcal2',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'70%',title:'Press & Jerk / Hollow Hold',home:false,
+   type:'oddEven',odd:[mv(2,'Push Press',C.green),mv(2,'Push Jerk',C.green)],even:[mv('30s','Hollow Body Hold',C.orange)]},
+
+  {id:'069',cat:'cat-barcal2',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'65%',title:'Hang Clean Front Squat / Leg Raises',home:false,
+   type:'oddEven',odd:[mv(2,'Hang Power Clean',C.blue),mv(2,'Front Squat',C.blue)],even:[mv(12,'Leg Raises',C.orange)]},
+
+  {id:'070',cat:'cat-barcal2',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'65%',title:'Snatch OHS / Dead Hang',home:false,
+   type:'oddEven',odd:[mv(2,'Power Snatch',C.gold),mv(2,'OHS',C.gold)],even:[mv('30s','Dead Hang',C.orange)]},
+
+  {id:'071',cat:'cat-barcal2',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'55%',title:'Muscle Snatch Complex / Diamond',home:false,
+   type:'oddEven',odd:[mv(2,'Muscle Snatch',C.muted),mv(1,'Power Snatch',C.gold)],even:[mv(10,'Diamond Push-ups',C.orange)]},
+
+  {id:'072',cat:'cat-barcal2',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'55%',title:'Muscle Clean Press / Pike',home:false,
+   type:'oddEven',odd:[mv(2,'Muscle Clean',C.muted),mv(2,'Push Press',C.green)],even:[mv(8,'Pike Push-ups',C.orange)]},
+
+  {id:'073',cat:'cat-barcal2',fmt:'e2m',interval:'E2M',duration:'12 min',pct:'65%',title:'Snatch Pull Catch Squat / Plank',home:false,
+   type:'oddEven',odd:[mv(1,'Snatch Pull',C.gold),mv(1,'Power Snatch',C.gold),mv(2,'OHS',C.gold)],even:[mv('45s','Plank Hold',C.orange)]},
+
+  {id:'074',cat:'cat-barcal2',fmt:'e2m',interval:'E2M',duration:'12 min',pct:'70%',title:'Clean Pull Catch Squat / Knee Raises',home:false,
+   type:'oddEven',odd:[mv(1,'Clean Pull',C.blue),mv(1,'Power Clean',C.blue),mv(2,'Front Squat',C.blue)],even:[mv(12,'Hanging Knee Raises',C.orange)]},
+
+  // ── E3M ROTATING (10) ───────────────────────────────────
+  {id:'075',cat:'cat-barcal2',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'65%',title:'Snatch / Pike / Rotate',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(3,'Power Snatch',C.gold)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(8,'Pike Push-ups',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv('8 ea','Landmine Rotation',C.orange)]}
+   ]},
+
+  {id:'076',cat:'cat-barcal2',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'65%',title:'Clean / Diamond / V-sits',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(3,'Power Clean',C.blue)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(10,'Diamond Push-ups',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(10,'V-sits',C.orange)]}
+   ]},
+
+  {id:'077',cat:'cat-barcal2',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'70%',title:'Push Jerk / Push-ups / Knee Raises',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(3,'Push Jerk',C.green)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(15,'Standard Push-ups',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(12,'Hanging Knee Raises',C.orange)]}
+   ]},
+
+  {id:'078',cat:'cat-barcal2',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'65%',title:'Hang Snatch / Hollow Hold / Rotate',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(3,'Hang Power Snatch',C.gold)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv('30s','Hollow Body Hold',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv('8 ea','Landmine Rotation',C.orange)]}
+   ]},
+
+  {id:'079',cat:'cat-barcal2',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'65%',title:'Hang Clean / Dead Hang / Diamond',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(3,'Hang Power Clean',C.blue)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv('30s','Dead Hang',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(10,'Diamond Push-ups',C.orange)]}
+   ]},
+
+  {id:'080',cat:'cat-barcal2',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'65%',title:'Snatch Complex / V-sits / Pike',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(2,'Snatch High Pull',C.gold),mv(1,'Power Snatch',C.gold)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(10,'V-sits',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(8,'Pike Push-ups',C.orange)]}
+   ]},
+
+  {id:'081',cat:'cat-barcal2',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'70%',title:'Clean Complex / Leg Raises / Push-ups',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(2,'Clean High Pull',C.blue),mv(1,'Power Clean',C.blue)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(12,'Leg Raises',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(15,'Standard Push-ups',C.orange)]}
+   ]},
+
+  {id:'082',cat:'cat-barcal2',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'70%',title:'C&J Complex / Knee Raises / Rotate',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(2,'Power Clean',C.blue),mv(1,'Push Jerk',C.green)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(12,'Hanging Knee Raises',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv('8 ea','Landmine Rotation',C.orange)]}
+   ]},
+
+  {id:'083',cat:'cat-barcal2',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'55%',title:'Muscle Clean Press / Pike / Hollow',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(2,'Muscle Clean',C.muted),mv(3,'Push Press',C.green)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(8,'Pike Push-ups',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv('30s','Hollow Body Hold',C.orange)]}
+   ]},
+
+  {id:'084',cat:'cat-barcal2',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'65%',title:'Snatch Pull Catch Squat / Diamond / Rotate',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(1,'Snatch Pull',C.gold),mv(1,'Power Snatch',C.gold),mv(2,'OHS',C.gold)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(10,'Diamond Push-ups',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv('8 ea','Landmine Rotation',C.orange)]}
+   ]},
+
+  // ── E4M (6) ─────────────────────────────────────────────
+  {id:'085',cat:'cat-barcal2',fmt:'e4m',interval:'E4M',duration:'12 min',pct:'65%',title:'Snatch Complex / Pike / Knee Raises / Rest',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(2,'Snatch High Pull',C.gold),mv(1,'Power Snatch',C.gold)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(8,'Pike Push-ups',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(12,'Hanging Knee Raises',C.orange)]},
+     {label:'Min 4',lc:'l-min4',mvs:[mv('','Rest',C.rest)],rest:true}
+   ]},
+
+  {id:'086',cat:'cat-barcal2',fmt:'e4m',interval:'E4M',duration:'12 min',pct:'70%',title:'Clean Complex / Diamond / Rotate / Rest',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(2,'Clean High Pull',C.blue),mv(1,'Power Clean',C.blue)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(10,'Diamond Push-ups',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv('8 ea','Landmine Rotation',C.orange)]},
+     {label:'Min 4',lc:'l-min4',mvs:[mv('','Rest',C.rest)],rest:true}
+   ]},
+
+  {id:'087',cat:'cat-barcal2',fmt:'e4m',interval:'E4M',duration:'12 min',pct:'70%',title:'C&J / Push-ups / V-sits / Rest',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(2,'Power Clean',C.blue),mv(1,'Push Jerk',C.green)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(15,'Standard Push-ups',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(10,'V-sits',C.orange)]},
+     {label:'Min 4',lc:'l-min4',mvs:[mv('','Rest',C.rest)],rest:true}
+   ]},
+
+  {id:'088',cat:'cat-barcal2',fmt:'e4m',interval:'E4M',duration:'12 min',pct:'65%',title:'Snatch Pull Complex / Pike / Rotate / Rest',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(2,'Snatch Pull',C.gold),mv(1,'Power Snatch',C.gold)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(8,'Pike Push-ups',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv('8 ea','Landmine Rotation',C.orange)]},
+     {label:'Min 4',lc:'l-min4',mvs:[mv('','Rest',C.rest)],rest:true}
+   ]},
+
+  {id:'089',cat:'cat-barcal2',fmt:'e4m',interval:'E4M',duration:'12 min',pct:'70%',title:'Clean Pull Catch Squat / Diamond / Leg Raises / Rest',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(1,'Clean Pull',C.blue),mv(1,'Power Clean',C.blue),mv(2,'Front Squat',C.blue)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(10,'Diamond Push-ups',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(12,'Leg Raises',C.orange)]},
+     {label:'Min 4',lc:'l-min4',mvs:[mv('','Rest',C.rest)],rest:true}
+   ]},
+
+  {id:'090',cat:'cat-barcal2',fmt:'e4m',interval:'E4M',duration:'12 min',pct:'65%',title:'Hang Snatch OHS / Push-ups / Hollow Hold / Rest',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(2,'Hang Power Snatch',C.gold),mv(2,'OHS',C.gold)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(15,'Standard Push-ups',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv('30s','Hollow Body Hold',C.orange)]},
+     {label:'Min 4',lc:'l-min4',mvs:[mv('','Rest',C.rest)],rest:true}
+   ]},
+
+  // ════════════════════════════════════════════════════════
+  // DECK 3 — NEW 66 CARDS
+  // ════════════════════════════════════════════════════════
+
+  // ── BARBELL + KB (18) ───────────────────────────────────
+  {id:'091',cat:'cat-barkb',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'65%',title:'Clean / KB Swing',home:false,
+   type:'oddEven',odd:[mv(3,'Power Clean',C.blue)],even:[mv(12,'KB Swing',C.teal)]},
+
+  {id:'092',cat:'cat-barkb',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'65%',title:'Snatch / KB Swing',home:false,
+   type:'oddEven',odd:[mv(3,'Power Snatch',C.gold)],even:[mv(12,'KB Swing',C.teal)]},
+
+  {id:'093',cat:'cat-barkb',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'70%',title:'Clean Pull Complex / KB Clean',home:false,
+   type:'oddEven',odd:[mv(2,'Clean Pull',C.blue),mv(1,'Power Clean',C.blue)],even:[mv(5,'Double KB Clean',C.teal)]},
+
+  {id:'094',cat:'cat-barkb',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'65%',title:'Snatch Pull Complex / KB Snatch',home:false,
+   type:'oddEven',odd:[mv(2,'Snatch Pull',C.gold),mv(1,'Power Snatch',C.gold)],even:[mv('5 ea','KB Snatch',C.teal)]},
+
+  {id:'095',cat:'cat-barkb',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'70%',title:'Push Jerk / KB Clean & Press',home:false,
+   type:'oddEven',odd:[mv(3,'Push Jerk',C.green)],even:[mv(4,'Double KB Clean & Press',C.teal)]},
+
+  {id:'096',cat:'cat-barkb',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'65%',title:'Hang Clean / KB Swing',home:false,
+   type:'oddEven',odd:[mv(3,'Hang Power Clean',C.blue)],even:[mv(12,'KB Swing',C.teal)]},
+
+  {id:'097',cat:'cat-barkb',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'65%',title:'Hang Snatch / KB Snatch',home:false,
+   type:'oddEven',odd:[mv(3,'Hang Power Snatch',C.gold)],even:[mv('5 ea','KB Snatch',C.teal)]},
+
+  {id:'098',cat:'cat-barkb',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'70%',title:'C&J Complex / KB Swing',home:false,
+   type:'oddEven',odd:[mv(2,'Power Clean',C.blue),mv(1,'Push Jerk',C.green)],even:[mv(10,'KB Swing',C.teal)]},
+
+  {id:'099',cat:'cat-barkb',fmt:'e2m',interval:'E2M',duration:'12 min',pct:'65%',title:'Snatch Complex / KB Clean & Press',home:false,
+   type:'oddEven',odd:[mv(2,'Snatch High Pull',C.gold),mv(1,'Power Snatch',C.gold)],even:[mv(4,'Double KB Clean & Press',C.teal)]},
+
+  {id:'100',cat:'cat-barkb',fmt:'e2m',interval:'E2M',duration:'12 min',pct:'70%',title:'Clean Complex / KB Swing',home:false,
+   type:'oddEven',odd:[mv(2,'Clean High Pull',C.blue),mv(1,'Power Clean',C.blue)],even:[mv(12,'KB Swing',C.teal)]},
+
+  {id:'101',cat:'cat-barkb',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'65%',title:'Snatch / KB Swing / KB Snatch',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(3,'Power Snatch',C.gold)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(12,'KB Swing',C.teal)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv('5 ea','KB Snatch',C.teal)]}
+   ]},
+
+  {id:'102',cat:'cat-barkb',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'65%',title:'Clean / KB Clean / KB Swing',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(3,'Power Clean',C.blue)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(5,'Double KB Clean',C.teal)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(12,'KB Swing',C.teal)]}
+   ]},
+
+  {id:'103',cat:'cat-barkb',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'70%',title:'Clean Pull Complex / KB Clean & Press / KB Swing',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(2,'Clean Pull',C.blue),mv(1,'Power Clean',C.blue)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(4,'Double KB Clean & Press',C.teal)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(10,'KB Swing',C.teal)]}
+   ]},
+
+  {id:'104',cat:'cat-barkb',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'70%',title:'Push Jerk / KB Clean & Press / KB Swing',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(3,'Push Jerk',C.green)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(4,'Double KB Clean & Press',C.teal)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(12,'KB Swing',C.teal)]}
+   ]},
+
+  {id:'105',cat:'cat-barkb',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'65%',title:'Snatch Pull Complex / KB Snatch / KB Swing',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(2,'Snatch Pull',C.gold),mv(1,'Power Snatch',C.gold)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv('5 ea','KB Snatch',C.teal)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(12,'KB Swing',C.teal)]}
+   ]},
+
+  {id:'106',cat:'cat-barkb',fmt:'e4m',interval:'E4M',duration:'12 min',pct:'70%',title:'C&J / KB Swing / KB Clean & Press / Rest',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(2,'Power Clean',C.blue),mv(1,'Push Jerk',C.green)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(12,'KB Swing',C.teal)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(4,'Double KB Clean & Press',C.teal)]},
+     {label:'Min 4',lc:'l-min4',mvs:[mv('','Rest',C.rest)],rest:true}
+   ]},
+
+  {id:'107',cat:'cat-barkb',fmt:'e4m',interval:'E4M',duration:'12 min',pct:'65%',title:'Snatch Complex / KB Snatch / KB Swing / Rest',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(2,'Snatch High Pull',C.gold),mv(1,'Power Snatch',C.gold)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv('5 ea','KB Snatch',C.teal)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(12,'KB Swing',C.teal)]},
+     {label:'Min 4',lc:'l-min4',mvs:[mv('','Rest',C.rest)],rest:true}
+   ]},
+
+  {id:'108',cat:'cat-barkb',fmt:'e4m',interval:'E4M',duration:'12 min',pct:'70%',title:'Clean Complex / KB Clean / KB Swing / Rest',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(2,'Clean High Pull',C.blue),mv(1,'Power Clean',C.blue)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(5,'Double KB Clean',C.teal)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(10,'KB Swing',C.teal)]},
+     {label:'Min 4',lc:'l-min4',mvs:[mv('','Rest',C.rest)],rest:true}
+   ]},
+
+  // ── BARBELL + KB + CALISTHENICS (18) ────────────────────
+  {id:'109',cat:'cat-barkbcal',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'65%',title:'Clean / KB Swing / Push-ups',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(3,'Power Clean',C.blue)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(12,'KB Swing',C.teal)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(15,'Standard Push-ups',C.orange)]}
+   ]},
+
+  {id:'110',cat:'cat-barkbcal',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'65%',title:'Snatch / KB Snatch / Sprawl',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(3,'Power Snatch',C.gold)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv('5 ea','KB Snatch',C.teal)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(8,'Sprawl',C.orange)]}
+   ]},
+
+  {id:'111',cat:'cat-barkbcal',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'70%',title:'Push Jerk / KB Clean & Press / Diamond',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(3,'Push Jerk',C.green)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(4,'Double KB Clean & Press',C.teal)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(10,'Diamond Push-ups',C.orange)]}
+   ]},
+
+  {id:'112',cat:'cat-barkbcal',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'65%',title:'Hang Clean / KB Swing / Judo Bridge',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(3,'Hang Power Clean',C.blue)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(12,'KB Swing',C.teal)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(10,'Judo Bridge',C.orange)]}
+   ]},
+
+  {id:'113',cat:'cat-barkbcal',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'70%',title:'Clean Pull Complex / KB Swing / Knee Raises',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(2,'Clean Pull',C.blue),mv(1,'Power Clean',C.blue)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(10,'KB Swing',C.teal)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(12,'Hanging Knee Raises',C.orange)]}
+   ]},
+
+  {id:'114',cat:'cat-barkbcal',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'65%',title:'Snatch Pull Complex / KB Snatch / Pike',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(2,'Snatch Pull',C.gold),mv(1,'Power Snatch',C.gold)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv('5 ea','KB Snatch',C.teal)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(8,'Pike Push-ups',C.orange)]}
+   ]},
+
+  {id:'115',cat:'cat-barkbcal',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'70%',title:'C&J / KB Clean & Press / Sprawl',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(2,'Power Clean',C.blue),mv(1,'Push Jerk',C.green)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(4,'Double KB Clean & Press',C.teal)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(8,'Sprawl',C.orange)]}
+   ]},
+
+  {id:'116',cat:'cat-barkbcal',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'65%',title:'Hang Snatch / KB Swing / Judo Bridge',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(3,'Hang Power Snatch',C.gold)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(12,'KB Swing',C.teal)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(10,'Judo Bridge',C.orange)]}
+   ]},
+
+  {id:'117',cat:'cat-barkbcal',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'65%',title:'Snatch Complex / KB Swing / Dead Hang',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(2,'Snatch High Pull',C.gold),mv(1,'Power Snatch',C.gold)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(10,'KB Swing',C.teal)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv('30s','Dead Hang',C.orange)]}
+   ]},
+
+  {id:'118',cat:'cat-barkbcal',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'70%',title:'Clean Complex / KB Clean & Press / V-sits',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(2,'Clean High Pull',C.blue),mv(1,'Power Clean',C.blue)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(4,'Double KB Clean & Press',C.teal)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(10,'V-sits',C.orange)]}
+   ]},
+
+  {id:'119',cat:'cat-barkbcal',fmt:'e4m',interval:'E4M',duration:'16 min',pct:'65%',title:'Clean / KB Swing / Sprawl / Dead Hang',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(3,'Power Clean',C.blue)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(12,'KB Swing',C.teal)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(8,'Sprawl',C.orange)]},
+     {label:'Min 4',lc:'l-min4',mvs:[mv('30s','Dead Hang',C.orange)]}
+   ]},
+
+  {id:'120',cat:'cat-barkbcal',fmt:'e4m',interval:'E4M',duration:'16 min',pct:'65%',title:'Snatch / KB Snatch / Judo Bridge / Diamond',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(3,'Power Snatch',C.gold)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv('5 ea','KB Snatch',C.teal)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(10,'Judo Bridge',C.orange)]},
+     {label:'Min 4',lc:'l-min4',mvs:[mv(10,'Diamond Push-ups',C.orange)]}
+   ]},
+
+  {id:'121',cat:'cat-barkbcal',fmt:'e4m',interval:'E4M',duration:'16 min',pct:'70%',title:'Clean Pull Complex / KB Clean & Press / Pike / Knee Raises',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(2,'Clean Pull',C.blue),mv(1,'Power Clean',C.blue)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(4,'Double KB Clean & Press',C.teal)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(8,'Pike Push-ups',C.orange)]},
+     {label:'Min 4',lc:'l-min4',mvs:[mv(12,'Hanging Knee Raises',C.orange)]}
+   ]},
+
+  {id:'122',cat:'cat-barkbcal',fmt:'e4m',interval:'E4M',duration:'16 min',pct:'65%',title:'Snatch Pull Complex / KB Swing / Sprawl / Rotate',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(2,'Snatch Pull',C.gold),mv(1,'Power Snatch',C.gold)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(12,'KB Swing',C.teal)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(8,'Sprawl',C.orange)]},
+     {label:'Min 4',lc:'l-min4',mvs:[mv('8 ea','Landmine Rotation',C.orange)]}
+   ]},
+
+  {id:'123',cat:'cat-barkbcal',fmt:'e4m',interval:'E4M',duration:'16 min',pct:'70%',title:'Push Jerk / KB Swing / Judo Bridge / Rest',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(3,'Push Jerk',C.green)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(10,'KB Swing',C.teal)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(10,'Judo Bridge',C.orange)]},
+     {label:'Min 4',lc:'l-min4',mvs:[mv('','Rest',C.rest)],rest:true}
+   ]},
+
+  {id:'124',cat:'cat-barkbcal',fmt:'e4m',interval:'E4M',duration:'16 min',pct:'65%',title:'Hang Clean / KB Clean & Press / Dead Hang / Rest',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(3,'Hang Power Clean',C.blue)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(4,'Double KB Clean & Press',C.teal)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv('30s','Dead Hang',C.orange)]},
+     {label:'Min 4',lc:'l-min4',mvs:[mv('','Rest',C.rest)],rest:true}
+   ]},
+
+  {id:'125',cat:'cat-barkbcal',fmt:'e4m',interval:'E4M',duration:'16 min',pct:'70%',title:'C&J / KB Snatch / Sprawl / Rest',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(2,'Power Clean',C.blue),mv(1,'Push Jerk',C.green)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv('5 ea','KB Snatch',C.teal)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(8,'Sprawl',C.orange)]},
+     {label:'Min 4',lc:'l-min4',mvs:[mv('','Rest',C.rest)],rest:true}
+   ]},
+
+  {id:'126',cat:'cat-barkbcal',fmt:'e4m',interval:'E4M',duration:'16 min',pct:'65%',title:'Snatch Complex / KB Swing / Knee Raises / Rest',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(2,'Snatch High Pull',C.gold),mv(1,'Power Snatch',C.gold)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(12,'KB Swing',C.teal)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(12,'Hanging Knee Raises',C.orange)]},
+     {label:'Min 4',lc:'l-min4',mvs:[mv('','Rest',C.rest)],rest:true}
+   ]},
+
+  // ── BARBELL + CALISTHENICS NEW (15) ─────────────────────
+  {id:'127',cat:'cat-barcal2',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'65%',title:'Clean / Sprawl',home:false,
+   type:'oddEven',odd:[mv(3,'Power Clean',C.blue)],even:[mv(8,'Sprawl',C.orange)]},
+
+  {id:'128',cat:'cat-barcal2',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'65%',title:'Snatch / Judo Bridge',home:false,
+   type:'oddEven',odd:[mv(3,'Power Snatch',C.gold)],even:[mv(10,'Judo Bridge',C.orange)]},
+
+  {id:'129',cat:'cat-barcal2',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'70%',title:'Push Jerk / Sprawl',home:false,
+   type:'oddEven',odd:[mv(3,'Push Jerk',C.green)],even:[mv(8,'Sprawl',C.orange)]},
+
+  {id:'130',cat:'cat-barcal2',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'65%',title:'Hang Clean / Judo Bridge',home:false,
+   type:'oddEven',odd:[mv(3,'Hang Power Clean',C.blue)],even:[mv(10,'Judo Bridge',C.orange)]},
+
+  {id:'131',cat:'cat-barcal2',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'70%',title:'Clean Pull Complex / Dead Hang',home:false,
+   type:'oddEven',odd:[mv(2,'Clean Pull',C.blue),mv(1,'Power Clean',C.blue)],even:[mv('30s','Dead Hang',C.orange)]},
+
+  {id:'132',cat:'cat-barcal2',fmt:'e2m',interval:'E2M',duration:'10 min',pct:'65%',title:'Snatch Pull Complex / Sprawl',home:false,
+   type:'oddEven',odd:[mv(2,'Snatch Pull',C.gold),mv(1,'Power Snatch',C.gold)],even:[mv(8,'Sprawl',C.orange)]},
+
+  {id:'133',cat:'cat-barcal2',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'65%',title:'Clean / Sprawl / Judo Bridge',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(3,'Power Clean',C.blue)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(8,'Sprawl',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(10,'Judo Bridge',C.orange)]}
+   ]},
+
+  {id:'134',cat:'cat-barcal2',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'65%',title:'Snatch / Judo Bridge / Diamond',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(3,'Power Snatch',C.gold)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(10,'Judo Bridge',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(10,'Diamond Push-ups',C.orange)]}
+   ]},
+
+  {id:'135',cat:'cat-barcal2',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'70%',title:'Push Jerk / Sprawl / Dead Hang',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(3,'Push Jerk',C.green)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(8,'Sprawl',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv('30s','Dead Hang',C.orange)]}
+   ]},
+
+  {id:'136',cat:'cat-barcal2',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'65%',title:'Hang Clean / Judo Bridge / Knee Raises',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(3,'Hang Power Clean',C.blue)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(10,'Judo Bridge',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(12,'Hanging Knee Raises',C.orange)]}
+   ]},
+
+  {id:'137',cat:'cat-barcal2',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'70%',title:'Clean Pull Complex / Sprawl / V-sits',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(2,'Clean Pull',C.blue),mv(1,'Power Clean',C.blue)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(8,'Sprawl',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(10,'V-sits',C.orange)]}
+   ]},
+
+  {id:'138',cat:'cat-barcal2',fmt:'e3m',interval:'E3M',duration:'12 min',pct:'65%',title:'Snatch Complex / Judo Bridge / Rotate',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(2,'Snatch High Pull',C.gold),mv(1,'Power Snatch',C.gold)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(10,'Judo Bridge',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv('8 ea','Landmine Rotation',C.orange)]}
+   ]},
+
+  {id:'139',cat:'cat-barcal2',fmt:'e4m',interval:'E4M',duration:'12 min',pct:'70%',title:'C&J / Sprawl / Judo Bridge / Rest',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(2,'Power Clean',C.blue),mv(1,'Push Jerk',C.green)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(8,'Sprawl',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(10,'Judo Bridge',C.orange)]},
+     {label:'Min 4',lc:'l-min4',mvs:[mv('','Rest',C.rest)],rest:true}
+   ]},
+
+  {id:'140',cat:'cat-barcal2',fmt:'e4m',interval:'E4M',duration:'12 min',pct:'65%',title:'Snatch Pull Complex / Dead Hang / Sprawl / Rest',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(2,'Snatch Pull',C.gold),mv(1,'Power Snatch',C.gold)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv('30s','Dead Hang',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(8,'Sprawl',C.orange)]},
+     {label:'Min 4',lc:'l-min4',mvs:[mv('','Rest',C.rest)],rest:true}
+   ]},
+
+  {id:'141',cat:'cat-barcal2',fmt:'e4m',interval:'E4M',duration:'12 min',pct:'70%',title:'Clean Complex / Judo Bridge / Diamond / Rest',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(2,'Clean High Pull',C.blue),mv(1,'Power Clean',C.blue)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(10,'Judo Bridge',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(10,'Diamond Push-ups',C.orange)]},
+     {label:'Min 4',lc:'l-min4',mvs:[mv('','Rest',C.rest)],rest:true}
+   ]},
+
+  // ── KB + CALISTHENICS (15) ──────────────────────────────
+  {id:'142',cat:'cat-kbcal',fmt:'e2m',interval:'E2M',duration:'10 min',pct:null,title:'KB Swing / Sprawl',home:true,
+   type:'oddEven',odd:[mv(15,'KB Swing',C.teal)],even:[mv(8,'Sprawl',C.orange)]},
+
+  {id:'143',cat:'cat-kbcal',fmt:'e2m',interval:'E2M',duration:'10 min',pct:null,title:'KB Snatch / Judo Bridge',home:true,
+   type:'oddEven',odd:[mv('5 ea','KB Snatch',C.teal)],even:[mv(10,'Judo Bridge',C.orange)]},
+
+  {id:'144',cat:'cat-kbcal',fmt:'e2m',interval:'E2M',duration:'10 min',pct:null,title:'KB Clean & Press / Push-ups',home:true,
+   type:'oddEven',odd:[mv(5,'Double KB Clean & Press',C.teal)],even:[mv(15,'Standard Push-ups',C.orange)]},
+
+  {id:'145',cat:'cat-kbcal',fmt:'e2m',interval:'E2M',duration:'10 min',pct:null,title:'KB Swing / Diamond',home:true,
+   type:'oddEven',odd:[mv(12,'KB Swing',C.teal)],even:[mv(10,'Diamond Push-ups',C.orange)]},
+
+  {id:'146',cat:'cat-kbcal',fmt:'e2m',interval:'E2M',duration:'10 min',pct:null,title:'KB Clean / Sprawl',home:true,
+   type:'oddEven',odd:[mv(5,'Double KB Clean',C.teal)],even:[mv(8,'Sprawl',C.orange)]},
+
+  {id:'147',cat:'cat-kbcal',fmt:'e2m',interval:'E2M',duration:'10 min',pct:null,title:'KB Snatch / Dead Hang',home:false,
+   type:'oddEven',odd:[mv('5 ea','KB Snatch',C.teal)],even:[mv('30s','Dead Hang',C.orange)]},
+
+  {id:'148',cat:'cat-kbcal',fmt:'e2m',interval:'E2M',duration:'10 min',pct:null,title:'KB Swing / Knee Raises',home:false,
+   type:'oddEven',odd:[mv(12,'KB Swing',C.teal)],even:[mv(12,'Hanging Knee Raises',C.orange)]},
+
+  {id:'149',cat:'cat-kbcal',fmt:'e3m',interval:'E3M',duration:'12 min',pct:null,title:'KB Swing / Sprawl / Judo Bridge',home:true,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(15,'KB Swing',C.teal)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(8,'Sprawl',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(10,'Judo Bridge',C.orange)]}
+   ]},
+
+  {id:'150',cat:'cat-kbcal',fmt:'e3m',interval:'E3M',duration:'12 min',pct:null,title:'KB Snatch / Pike / Sprawl',home:true,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv('5 ea','KB Snatch',C.teal)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(8,'Pike Push-ups',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(8,'Sprawl',C.orange)]}
+   ]},
+
+  {id:'151',cat:'cat-kbcal',fmt:'e3m',interval:'E3M',duration:'12 min',pct:null,title:'KB Clean & Press / Diamond / Judo Bridge',home:true,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(4,'Double KB Clean & Press',C.teal)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(10,'Diamond Push-ups',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(10,'Judo Bridge',C.orange)]}
+   ]},
+
+  {id:'152',cat:'cat-kbcal',fmt:'e3m',interval:'E3M',duration:'12 min',pct:null,title:'KB Swing / Knee Raises / Dead Hang',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(12,'KB Swing',C.teal)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(12,'Hanging Knee Raises',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv('30s','Dead Hang',C.orange)]}
+   ]},
+
+  {id:'153',cat:'cat-kbcal',fmt:'e3m',interval:'E3M',duration:'12 min',pct:null,title:'KB Snatch / Judo Bridge / Rotate',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv('5 ea','KB Snatch',C.teal)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(10,'Judo Bridge',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv('8 ea','Landmine Rotation',C.orange)]}
+   ]},
+
+  {id:'154',cat:'cat-kbcal',fmt:'e4m',interval:'E4M',duration:'12 min',pct:null,title:'KB Swing / Sprawl / Judo Bridge / Rest',home:true,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(15,'KB Swing',C.teal)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(8,'Sprawl',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(10,'Judo Bridge',C.orange)]},
+     {label:'Min 4',lc:'l-min4',mvs:[mv('','Rest',C.rest)],rest:true}
+   ]},
+
+  {id:'155',cat:'cat-kbcal',fmt:'e4m',interval:'E4M',duration:'12 min',pct:null,title:'KB Clean & Press / Pike / Sprawl / Rest',home:true,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv(4,'Double KB Clean & Press',C.teal)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(8,'Pike Push-ups',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv(8,'Sprawl',C.orange)]},
+     {label:'Min 4',lc:'l-min4',mvs:[mv('','Rest',C.rest)],rest:true}
+   ]},
+
+  {id:'156',cat:'cat-kbcal',fmt:'e4m',interval:'E4M',duration:'12 min',pct:null,title:'KB Snatch / Knee Raises / Dead Hang / Rest',home:false,
+   type:'rotating',blocks:[
+     {label:'Min 1',lc:'l-min1',mvs:[mv('5 ea','KB Snatch',C.teal)]},
+     {label:'Min 2',lc:'l-min2',mvs:[mv(12,'Hanging Knee Raises',C.orange)]},
+     {label:'Min 3',lc:'l-min3',mvs:[mv('30s','Dead Hang',C.orange)]},
+     {label:'Min 4',lc:'l-min4',mvs:[mv('','Rest',C.rest)],rest:true}
+   ]},
+
+];
+
+// Remove the duplicate card 001 entry
+const dedupedEmoms = emoms.filter((e,i) => !(i === 0));
+
+const grid = document.getElementById('grid');
+const countEl = document.getElementById('count');
+const total = dedupedEmoms.length;
+
+let activeCat = 'all';
+let activeFmt = null;
+
+function mvHtml(m) {
+  const rStr = m.r !== '' ? `${m.r}` : '';
+  const reps = rStr ? `<span class="mv-reps">${rStr}×</span>` : '';
+  return `<div class="mv-line">${reps}<span class="mv-name ${m.c}">${m.n}</span></div>`;
+}
+
+function intervalClass(fmt) {
+  return `t-${fmt}`;
+}
+
+dedupedEmoms.forEach(e => {
+  const card = document.createElement('div');
+  card.className = `card ${e.cat}`;
+  card.dataset.cat = e.cat;
+  card.dataset.fmt = e.fmt;
+  card.dataset.home = e.home ? 'true' : 'false';
+
+  let bodyHtml = '';
+
+  if (e.type === 'standard') {
+    const rows = e.blocks.map(b => `<div class="block">${b.mvs.map(mvHtml).join('')}</div>`).join('');
+    bodyHtml = `<div class="block-list">${rows}</div>`;
+  } else if (e.type === 'oddEven') {
+    const oddMvs = e.odd.map(mvHtml).join('');
+    const evenMvs = e.even.map(mvHtml).join('');
+    bodyHtml = `
+      <div class="block-list">
+        <div class="block"><div class="block-label l-odd">Odd</div>${oddMvs}</div>
+        <div class="block"><div class="block-label l-even">Even</div>${evenMvs}</div>
+      </div>`;
+  } else if (e.type === 'rotating') {
+    const rows = e.blocks.map(b => {
+      const cls = b.rest ? 'block rest-block' : 'block';
+      return `<div class="${cls}"><div class="block-label ${b.lc}">${b.label}</div>${b.mvs.map(mvHtml).join('')}</div>`;
+    }).join('');
+    bodyHtml = `<div class="block-list">${rows}</div>`;
+  }
+
+  const pctHtml = e.pct ? `<span class="pct-badge">${e.pct}</span>` : '';
+  const homeBadge = e.home ? `<span class="home-badge">Home</span>` : '';
+
+  card.innerHTML = `
+    <div class="card-header">
+      <div class="card-meta">
+        <div class="card-top-row">
+          <span class="card-num">#${e.id}</span>
+          ${homeBadge}
+        </div>
+        <span class="card-timing">
+          <span class="${intervalClass(e.fmt)}">${e.interval}</span>
+          <span class="t-duration">· ${e.duration}</span>
+        </span>
+      </div>
+      ${pctHtml}
+    </div>
+    ${bodyHtml}
+  `;
+  grid.appendChild(card);
+});
+
+function applyFilters() {
+  let shown = 0;
+  document.querySelectorAll('.card').forEach(card => {
+    const catMatch = activeCat === 'all' ||
+      (activeCat === 'home' && card.dataset.home === 'true') ||
+      card.dataset.cat === activeCat;
+    const fmtMatch = !activeFmt || card.dataset.fmt === activeFmt;
+    const visible = catMatch && fmtMatch;
+    card.classList.toggle('hidden', !visible);
+    if (visible) shown++;
+  });
+  countEl.textContent = `Showing ${shown} of ${total}`;
+}
+
+document.querySelectorAll('[data-cat]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-cat]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCat = btn.dataset.cat;
+    applyFilters();
+  });
+});
+
+document.querySelectorAll('[data-fmt]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (btn.classList.contains('active')) {
+      btn.classList.remove('active');
+      activeFmt = null;
+    } else {
+      document.querySelectorAll('[data-fmt]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFmt = btn.dataset.fmt;
+    }
+    applyFilters();
+  });
+});
+
+applyFilters();
+</script>
+</body>
+</html>
